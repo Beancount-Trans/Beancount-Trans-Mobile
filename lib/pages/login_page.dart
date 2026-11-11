@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../core/api_exception.dart';
 import '../services/auth_service.dart';
 import '../state/auth_store.dart';
+import '../widgets/brand_logo.dart';
 
 /// 登录页：手机号验证码 + 用户名/邮箱账密（含 TOTP 二次验证）。
 class LoginPage extends StatefulWidget {
@@ -186,11 +187,7 @@ class _LoginPageState extends State<LoginPage> {
       padding: const EdgeInsets.fromLTRB(24, 36, 24, 20),
       child: Column(
         children: [
-          Icon(
-            Icons.account_balance_wallet_outlined,
-            size: 52,
-            color: theme.colorScheme.primary,
-          ),
+          const BrandLogo(size: 52, lineOnly: true),
           const SizedBox(height: 12),
           Text('财见', style: theme.textTheme.headlineSmall),
           const SizedBox(height: 4),

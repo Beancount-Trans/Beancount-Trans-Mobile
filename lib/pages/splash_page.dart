@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../state/auth_store.dart';
+import '../widgets/brand_logo.dart';
 
 /// 启动页：恢复本地登录态并拉取公共配置。
 class SplashPage extends StatefulWidget {
@@ -31,11 +32,7 @@ class _SplashPageState extends State<SplashPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.account_balance_wallet_outlined,
-              size: 64,
-              color: theme.colorScheme.primary,
-            ),
+            const BrandLogo(size: 80),
             const SizedBox(height: 16),
             Text('财见', style: theme.textTheme.headlineSmall),
             const SizedBox(height: 4),

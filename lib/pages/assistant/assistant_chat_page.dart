@@ -16,6 +16,7 @@ import '../../services/translate_service.dart';
 import '../../state/shared_ledger_store.dart';
 import '../../widgets/add_shared_ledger_sheet.dart';
 import '../../widgets/assistant_share_card.dart';
+import '../../widgets/brand_logo.dart';
 import '../../widgets/drawer_swipe_layer.dart';
 import '../../widgets/markdown_content.dart';
 import '../../widgets/status_chip.dart';
@@ -1333,11 +1334,7 @@ class _AssistantChatPageState extends State<AssistantChatPage>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.auto_awesome,
-                size: 44,
-                color: theme.colorScheme.outline,
-              ),
+              const BrandLogo(size: 56, lineOnly: true),
               const SizedBox(height: 12),
               Text(
                 // '你好，我可以帮你查询支出、收入、余额等账本信息。',
