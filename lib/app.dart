@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'core/route_observer.dart';
@@ -109,6 +110,9 @@ class _UpdateGateState extends State<UpdateGate> {
   }
 
   void _maybeCheck() {
+    // 调试构建的构建号取自 pubspec，通常落后于线上滚动构建，必然提示更新；
+    // 本地开发不自动检查，仍可在「我的」页手动检查。
+    if (kDebugMode) return;
     if (_checked || AuthStore.instance.status == AuthStatus.unknown) return;
     _checked = true;
     AuthStore.instance.removeListener(_maybeCheck);
