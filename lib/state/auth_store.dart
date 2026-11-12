@@ -149,7 +149,6 @@ class AuthStore extends ChangeNotifier {
       _user = AppUser(
         id: current.id,
         username: value,
-        email: current.email,
         phoneNumber: current.phoneNumber,
       );
       await TokenStore.instance.saveUser(_user!.toJson());
@@ -159,7 +158,6 @@ class AuthStore extends ChangeNotifier {
     if (bindings != null) {
       _bindings = UserBindings(
         username: value,
-        email: bindings.email,
         phoneNumber: bindings.phoneNumber,
         phoneVerified: bindings.phoneVerified,
         hasPassword: bindings.hasPassword,

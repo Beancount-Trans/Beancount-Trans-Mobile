@@ -3,13 +3,11 @@ class AppUser {
   const AppUser({
     this.id,
     this.username = '',
-    this.email = '',
     this.phoneNumber = '',
   });
 
   final int? id;
   final String username;
-  final String email;
   final String phoneNumber;
 
   factory AppUser.fromJson(Map<String, Object?> json) {
@@ -17,7 +15,6 @@ class AppUser {
     return AppUser(
       id: id is int ? id : int.tryParse('${id ?? ''}'),
       username: '${json['username'] ?? ''}',
-      email: '${json['email'] ?? ''}',
       phoneNumber: '${json['phone_number'] ?? ''}',
     );
   }
@@ -25,32 +22,28 @@ class AppUser {
   Map<String, Object?> toJson() => {
         'id': id,
         'username': username,
-        'email': email,
         'phone_number': phoneNumber,
       };
 
-  String get displayName => username.isNotEmpty ? username : (email.isNotEmpty ? email : '未登录');
+  String get displayName => username.isNotEmpty ? username : '未登录';
 }
 
 /// `GET /auth/bindings/` 的响应。
 class UserBindings {
   const UserBindings({
     this.username = '',
-    this.email = '',
     this.phoneNumber = '',
     this.phoneVerified = false,
     this.hasPassword = false,
   });
 
   final String username;
-  final String email;
   final String phoneNumber;
   final bool phoneVerified;
   final bool hasPassword;
 
   factory UserBindings.fromJson(Map<String, Object?> json) => UserBindings(
         username: '${json['username'] ?? ''}',
-        email: '${json['email'] ?? ''}',
         phoneNumber: '${json['phone_number'] ?? ''}',
         phoneVerified: json['phone_verified'] == true,
         hasPassword: json['has_password'] == true,
@@ -58,7 +51,6 @@ class UserBindings {
 
   Map<String, Object?> toJson() => {
         'username': username,
-        'email': email,
         'phone_number': phoneNumber,
         'phone_verified': phoneVerified,
         'has_password': hasPassword,
