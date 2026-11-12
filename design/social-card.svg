@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>财见 Beancount-Trans 社交卡</title>
+  <rect width="1200" height="630" fill="#FCFBF8"/>
+
+  <g transform="translate(96 235) scale(0.3125)">
+    <rect width="512" height="512" rx="96" fill="#0E1215"/>
+    <g transform="scale(0.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="23">
+      <path d="M 103,163 L 568,515 Q 589,531 609,515 L 906,281 Q 928,264 908,245 L 802,163" stroke="#F7F6F2"/>
+      <path d="M 104,322 L 568,674 Q 590,691 611,674 L 906,440 Q 927,423 907,404 L 853,361" stroke="#F7F6F2"/>
+      <path d="M 104,481 L 568,833 Q 590,850 611,833 L 906,599 Q 928,582 907,563 L 853,520" stroke="#6FA3CB"/>
+    </g>
+  </g>
+
+  <text x="296" y="318" font-family="Source Han Sans CN, Noto Sans CJK SC, sans-serif" font-size="76" font-weight="700" fill="#14181A">财见</text>
+  <text x="296" y="366" font-family="Source Han Sans CN, Noto Sans CJK SC, sans-serif" font-size="28" fill="#5A666D">Beancount-Trans</text>
+
+  <rect x="296" y="398" width="64" height="4" rx="2" fill="#1B5079"/>
+  <text x="296" y="446" font-family="Source Han Sans CN, Noto Sans CJK SC, sans-serif" font-size="24" fill="#5A666D">把账单变成可读、可核对的账本</text>
+
+  <text x="96" y="566" font-family="Source Han Sans CN, Noto Sans CJK SC, sans-serif" font-size="18" fill="#7A868D">trans.dhr2333.cn</text>
+</svg>
