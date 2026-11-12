@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme/product_colors.dart';
 import 'markdown_content.dart';
 
 /// 单轮分享内容：一问一答（对齐 Web 端 `AssistantShareTurn`）。
@@ -19,13 +20,13 @@ const int kMaxShareTurns = 10;
 /// 分享卡片固定宽度（对齐 Web 端 `AssistantShareCard.vue` 的 `640px`）。
 const double kAssistantShareCardWidth = 640;
 
-const Color _kTextPrimary = Color(0xFF303133);
-const Color _kTextSecondary = Color(0xFF606266);
-const Color _kTextTertiary = Color(0xFF909399);
-const Color _kTextFaint = Color(0xFFC0C4CC);
-const Color _kBorder = Color(0xFFEBEEF5);
-const Color _kBorderStrong = Color(0xFFDCDFE6);
-const Color _kAccent = Color(0xFF27C5B6);
+const Color _kTextPrimary = ShareColors.text;
+const Color _kTextSecondary = ShareColors.textSecondary;
+const Color _kTextTertiary = ShareColors.textTertiary;
+const Color _kTextFaint = ShareColors.textTertiary;
+const Color _kBorder = ShareColors.border;
+const Color _kBorderStrong = ShareColors.border;
+const Color _kAccent = ShareColors.accent;
 
 /// 分享长图卡片：结构、配色与文案对齐 Web 端 `AssistantShareCard.vue`。
 ///
@@ -51,7 +52,7 @@ class AssistantShareCard extends StatelessWidget {
       child: Theme(
         data: lightTheme,
         child: Material(
-          color: Colors.white,
+          color: ShareColors.background,
           child: SizedBox(
             width: kAssistantShareCardWidth,
             child: Padding(

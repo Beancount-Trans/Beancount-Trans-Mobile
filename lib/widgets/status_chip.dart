@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/product_colors.dart';
+
 /// 标签色调。
 enum ChipTone { neutral, info, success, warning, danger }
 
@@ -20,13 +22,13 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final product = Theme.of(context).extension<ProductColors>()!;
     final (Color background, Color foreground) = switch (tone) {
-      ChipTone.neutral => (scheme.surfaceContainerHighest, scheme.onSurfaceVariant),
-      ChipTone.info => (scheme.primaryContainer, scheme.onPrimaryContainer),
-      ChipTone.success => (scheme.tertiaryContainer, scheme.onTertiaryContainer),
-      ChipTone.warning => (scheme.secondaryContainer, scheme.onSecondaryContainer),
-      ChipTone.danger => (scheme.errorContainer, scheme.onErrorContainer),
+      ChipTone.neutral => (product.statusNeutral, product.onStatusNeutral),
+      ChipTone.info => (product.statusNeutral, product.onStatusNeutral),
+      ChipTone.success => (product.successContainer, product.onSuccessContainer),
+      ChipTone.warning => (product.warningContainer, product.onWarningContainer),
+      ChipTone.danger => (product.dangerContainer, product.onDangerContainer),
     };
 
     return Container(

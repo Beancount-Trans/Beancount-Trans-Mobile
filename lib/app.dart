@@ -8,13 +8,11 @@ import 'pages/splash_page.dart';
 import 'services/update_service.dart';
 import 'state/auth_store.dart';
 import 'state/theme_store.dart';
+import 'theme/product_colors.dart';
 import 'widgets/update_dialog.dart';
 
-/// 品牌主色（亮/暗主题共用同一种子色，取自财见图标色板的青）。
-const Color _brandSeed = Color(0xFF27C5B6);
-
-/// 暗色主题的底色（财见图标色板的深蓝绿）。
-const Color _brandDarkSurface = Color(0xFF0D3038);
+/// 品牌主色：财见深钢蓝（规范 action-600）。
+const Color _brandSeed = Color(0xFF1B5079);
 
 /// 应用根组件：亮/暗主题由 [ThemeStore] 的外观偏好决定。
 class BeancountTransApp extends StatelessWidget {
@@ -37,17 +35,70 @@ class BeancountTransApp extends StatelessWidget {
   }
 
   static ThemeData _buildTheme(Brightness brightness) {
+    final bool isLight = brightness == Brightness.light;
+    // fromSeed 只生成 tonal 基线，随后按规范逐项覆盖，避免派生出规范外的色。
     final ColorScheme base = ColorScheme.fromSeed(
       seedColor: _brandSeed,
       brightness: brightness,
     );
-    // 暗色下把底色换成品牌深蓝绿，保证图标与界面同属一套色板
-    final ColorScheme scheme = brightness == Brightness.dark
-        ? base.copyWith(surface: _brandDarkSurface)
-        : base;
+    final ColorScheme scheme = isLight
+        ? base.copyWith(
+            primary: const Color(0xFF1B5079),
+            onPrimary: const Color(0xFFF7F6F2),
+            primaryContainer: const Color(0xFFDCE8F2),
+            onPrimaryContainer: const Color(0xFF123A5A),
+            secondary: const Color(0xFF5A666D),
+            onSecondary: const Color(0xFFF7F6F2),
+            secondaryContainer: const Color(0xFFEFEEE8),
+            onSecondaryContainer: const Color(0xFF2B3338),
+            tertiary: const Color(0xFF5A666D),
+            onTertiary: const Color(0xFFF7F6F2),
+            tertiaryContainer: const Color(0xFFEFEEE8),
+            onTertiaryContainer: const Color(0xFF2B3338),
+            error: const Color(0xFFA3342B),
+            onError: const Color(0xFFF7F6F2),
+            errorContainer: const Color(0xFFF6E3E0),
+            onErrorContainer: const Color(0xFF74231C),
+            surface: const Color(0xFFF7F6F2),
+            onSurface: const Color(0xFF14181A),
+            surfaceContainer: const Color(0xFFFCFBF8),
+            surfaceContainerHighest: const Color(0xFFEFEEE8),
+            onSurfaceVariant: const Color(0xFF5A666D),
+            outline: const Color(0xFF8C8A80),
+            outlineVariant: const Color(0xFFE2E0D8),
+          )
+        : base.copyWith(
+            primary: const Color(0xFF6FA3CB),
+            onPrimary: const Color(0xFF0E1215),
+            primaryContainer: const Color(0xFF17293A),
+            onPrimaryContainer: const Color(0xFFC7DCEB),
+            secondary: const Color(0xFFC9D0D4),
+            onSecondary: const Color(0xFF0E1215),
+            secondaryContainer: const Color(0xFF1E2428),
+            onSecondaryContainer: const Color(0xFFE6EAEC),
+            tertiary: const Color(0xFFC9D0D4),
+            onTertiary: const Color(0xFF0E1215),
+            tertiaryContainer: const Color(0xFF1E2428),
+            onTertiaryContainer: const Color(0xFFE6EAEC),
+            error: const Color(0xFFE58F88),
+            onError: const Color(0xFF0E1215),
+            errorContainer: const Color(0xFF361411),
+            onErrorContainer: const Color(0xFFF0B7B1),
+            surface: const Color(0xFF0E1215),
+            onSurface: const Color(0xFFE6EAEC),
+            surfaceContainer: const Color(0xFF14181A),
+            surfaceContainerHighest: const Color(0xFF1E2428),
+            onSurfaceVariant: const Color(0xFFC9D0D4),
+            outline: const Color(0xFF5A666D),
+            outlineVariant: const Color(0xFF2B3338),
+          );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      scaffoldBackgroundColor: scheme.surface,
+      extensions: <ThemeExtension<dynamic>>[
+        isLight ? ProductColors.light : ProductColors.dark,
+      ],
       // 顶栏固定用页面底色：Material 3 在内容滚到 AppBar 下方时会直接把背景换成
       // surfaceContainer（与 elevation 无关，scrolledUnderElevation=0 拦不住），
       // 表现为「下拉变色」。显式指定 backgroundColor 后，静止与滚动两种状态都用

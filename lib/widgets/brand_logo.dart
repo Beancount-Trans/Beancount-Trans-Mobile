@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 /// 品牌 Logo（财见图标）：统一填充方式，供开屏、登录、Copilot 空态复用。
 ///
-/// [lineOnly] 为 true 时去掉深色底块，只保留三条线条；浅色主题下中线条换成
-/// 深蓝绿，避免暖白线条在浅色背景上不可见。
+/// [lineOnly] 为 true 时去掉深色底块，只保留三条线条；浅色主题下改用
+/// 墨色线条，避免纸白线条在浅色背景上不可见。
 class BrandLogo extends StatelessWidget {
   const BrandLogo({
     super.key,
