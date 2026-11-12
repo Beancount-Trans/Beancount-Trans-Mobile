@@ -152,7 +152,7 @@ class _FavaPageState extends State<FavaPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Fava 报表'),
+          title: const Text('Fava'),
           actions: [
             IconButton(
               tooltip: '刷新',

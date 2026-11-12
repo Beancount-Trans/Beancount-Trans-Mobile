@@ -350,7 +350,7 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (result.directives.isEmpty)
-                const Text('已生成对账记录')
+                const Text('对账已完成（未生成条目）')
               else
                 Container(
                   width: double.infinity,
@@ -498,7 +498,7 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
             InfoRow(
               label: '上次对账',
               value: start.lastReconciliationDate == null
-                  ? '无记录'
+                  ? '尚未对账'
                   : FormatUtil.date(start.lastReconciliationDate),
             ),
             if (start.isFirstReconciliation) ...[

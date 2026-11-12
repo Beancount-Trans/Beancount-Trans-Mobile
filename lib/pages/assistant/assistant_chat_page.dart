@@ -783,7 +783,7 @@ class _AssistantChatPageState extends State<AssistantChatPage>
         ? '（跳过 ${result.duplicateCount} 条重复）'
         : '';
     return '已上传并解析「$name」：新增 ${result.entryCount} 条待审条目$skipped，'
-        '可在「待办 → 解析审核」中查看。';
+        '可在「待办 → 条目审核」中查看。';
   }
 
   /// 追加一条本地提示消息（纯客户端，不落服务端）。
@@ -1224,7 +1224,7 @@ class _AssistantChatPageState extends State<AssistantChatPage>
       actions: [
         if (_status != null && !canChat)
           const Center(
-            child: StatusChip(label: '助手不可用', tone: ChipTone.danger),
+            child: StatusChip(label: 'Copilot 不可用', tone: ChipTone.danger),
           ),
         // 新建对话：参考 DeepSeek 移动端放在标题栏右侧
         IconButton(

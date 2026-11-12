@@ -221,7 +221,7 @@ class UpdateService {
       );
     } on DioException catch (error) {
       if (error.response?.statusCode == 404) {
-        throw const UpdateException('暂无发布记录');
+        throw const UpdateException('暂无发布版本');
       }
       throw const UpdateException('检查更新失败，请检查网络后重试');
     }

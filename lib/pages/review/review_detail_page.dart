@@ -85,9 +85,9 @@ class ReviewDetailPage extends StatelessWidget {
       children: [
         InfoRow(label: '交易时间', value: _orDash(row.transactionTime)),
         InfoRow(label: '交易分类', value: _orDash(row.transactionCategory)),
-        InfoRow(label: '交易对手方', value: _orDash(row.counterparty)),
-        InfoRow(label: '商品/币种', value: _orDash(row.commodity)),
-        InfoRow(label: '收支类型', value: _orDash(row.transactionType)),
+        InfoRow(label: '交易对方', value: _orDash(row.counterparty)),
+        InfoRow(label: '商品说明', value: _orDash(row.commodity)),
+        InfoRow(label: '收支方向', value: _orDash(row.transactionType)),
         InfoRow(label: '金额', value: FormatUtil.amount(row.amount)),
         InfoRow(label: '支付方式', value: _orDash(row.paymentMethod)),
         InfoRow(label: '交易状态', value: _orDash(row.transactionStatus)),

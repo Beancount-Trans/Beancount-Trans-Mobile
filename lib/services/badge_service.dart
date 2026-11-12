@@ -108,7 +108,7 @@ class BadgeService {
       await _plugin.show(
         id: kTodoBadgeNotificationId,
         title: '$count 项待办',
-        body: '点击查看解析审核与到期对账',
+        body: '点击查看条目审核与到期对账',
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             kTodoBadgeChannelId,

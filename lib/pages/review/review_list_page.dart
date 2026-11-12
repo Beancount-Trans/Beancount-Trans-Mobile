@@ -55,7 +55,7 @@ class _ReviewListPageState extends State<ReviewListPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('解析审核'),
+        title: const Text('条目审核'),
         actions: [
           IconButton(
             tooltip: '刷新',
@@ -247,7 +247,7 @@ class _EntryCard extends StatelessWidget {
                       children: [
                         Text(
                           row == null || row.counterparty.trim().isEmpty
-                              ? '未填写交易对手方'
+                              ? '未填写交易对方'
                               : row.counterparty,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,

@@ -112,7 +112,7 @@ class TodoService {
       items.add(
         TodoItem(
           kind: TodoKind.entryReview,
-          title: '解析审核',
+          title: '条目审核',
           subtitle: '$entryCount 条待审',
           entryCount: entryCount,
           reviewExpiresAt: minExpires,

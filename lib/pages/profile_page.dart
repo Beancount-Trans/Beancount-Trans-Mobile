@@ -241,10 +241,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.open_in_new),
-                      title: const Text('打开 Fava 报表'),
+                      title: const Text('打开 Fava'),
                       subtitle: Text(
                         store.publicConfig.favaDeployMode.isEmpty
-                            ? '在应用内查看账本报表'
+                            ? '在应用内查看 Fava 专业报表'
                             : '部署模式：${store.publicConfig.favaDeployMode}',
                         style: theme.textTheme.bodySmall,
                       ),
