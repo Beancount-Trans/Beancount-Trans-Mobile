@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/product_colors.dart';
+import 'brand_logo.dart';
 import 'markdown_content.dart';
 
 /// 单轮分享内容：一问一答（对齐 Web 端 `AssistantShareTurn`）。
@@ -21,11 +22,7 @@ const int kMaxShareTurns = 10;
 const double kAssistantShareCardWidth = 640;
 
 const Color _kTextPrimary = ShareColors.text;
-const Color _kTextSecondary = ShareColors.textSecondary;
-const Color _kTextTertiary = ShareColors.textTertiary;
 const Color _kTextFaint = ShareColors.textTertiary;
-const Color _kBorder = ShareColors.border;
-const Color _kBorderStrong = ShareColors.border;
 const Color _kAccent = ShareColors.accent;
 
 /// 分享长图卡片：结构、配色与文案对齐 Web 端 `AssistantShareCard.vue`。
@@ -63,7 +60,7 @@ class AssistantShareCard extends StatelessWidget {
                 children: [
                   _buildHeader(),
                   for (var i = 0; i < turns.length; i += 1) ...[
-                    if (i > 0) _buildDivider(),
+                    if (i > 0) const SizedBox(height: 24),
                     _buildTurn(i),
                   ],
                   _buildFooter(),
@@ -77,31 +74,21 @@ class AssistantShareCard extends StatelessWidget {
   }
 
   Widget _buildHeader() {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 20),
-      padding: const EdgeInsets.only(left: 12, bottom: 12),
-      decoration: const BoxDecoration(
-        border: Border(
-          left: BorderSide(color: _kAccent, width: 4),
-          bottom: BorderSide(color: _kBorder),
-        ),
-      ),
-      child: const Text(
-        '财见',
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          color: _kTextPrimary,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildDivider() {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 20),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: _kBorderStrong)),
+    return const Padding(
+      padding: EdgeInsets.only(bottom: 24),
+      child: Row(
+        children: [
+          BrandLogo(size: 32, lineOnly: true),
+          SizedBox(width: 10),
+          Text(
+            '财见',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              color: _kTextPrimary,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -111,28 +98,28 @@ class AssistantShareCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (turns.length > 1) ...[
-          Text(
-            '对话 ${index + 1}',
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: _kTextSecondary,
+        Align(
+          alignment: Alignment.centerRight,
+          child: Container(
+            constraints: const BoxConstraints(
+              maxWidth: kAssistantShareCardWidth * 0.78,
             ),
-          ),
-          const SizedBox(height: 12),
-        ],
-        _buildLabel('你的问题'),
-        Text(
-          turn.userMessage.trim(),
-          style: const TextStyle(
-            fontSize: 14,
-            height: 1.6,
-            color: _kTextPrimary,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: ShareColors.surface,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              turn.userMessage.trim(),
+              style: const TextStyle(
+                fontSize: 14,
+                height: 1.6,
+                color: _kTextPrimary,
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 16),
-        _buildLabel('Copilot'),
         MarkdownContent(
           content: turn.assistantContent,
           selectable: false,
@@ -148,39 +135,20 @@ class AssistantShareCard extends StatelessWidget {
     );
   }
 
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Text(
-        text,
-        style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: _kTextTertiary,
-          letterSpacing: 0.2,
-        ),
-      ),
-    );
-  }
-
   Widget _buildFooter() {
-    return Container(
-      margin: const EdgeInsets.only(top: 20),
-      padding: const EdgeInsets.only(top: 12),
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: _kBorder)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            '隐私提示：本图可能包含个人账本信息，请勿随意分享给陌生人。',
-            style: TextStyle(fontSize: 12, height: 1.5, color: _kTextTertiary),
+            '隐私提示：本图可能包含个人账本信息，请勿随意分享。',
+            style: TextStyle(fontSize: 12, height: 1.5, color: _kTextFaint),
           ),
           const SizedBox(height: 6),
           const Text(
             '以上内容由 AI 生成，仅供参考，请注意甄别。',
-            style: TextStyle(fontSize: 12, height: 1.5, color: _kTextTertiary),
+            style: TextStyle(fontSize: 12, height: 1.5, color: _kTextFaint),
           ),
           const SizedBox(height: 8),
           Align(
