@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/api_exception.dart';
 import '../../core/format.dart';
 import '../../core/route_observer.dart';
+import '../../services/account_directory.dart';
 import '../../services/todo_service.dart';
 import '../../widgets/async_view.dart';
 import '../../widgets/status_chip.dart';
@@ -52,7 +53,9 @@ class _TodoListPageState extends State<TodoListPage> with RouteAware {
       _error = null;
     });
     try {
-      final result = await TodoService.instance.summary();
+      final summaryFuture = TodoService.instance.summary();
+      await AccountDirectory.instance.ensureLoaded();
+      final result = await summaryFuture;
       if (!mounted) return;
       setState(() => _summary = result);
     } on ApiException catch (error) {
@@ -152,7 +155,9 @@ class _TodoCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      item.title,
+                      item.kind == TodoKind.reconciliation
+                          ? AccountDirectory.instance.label(item.title)
+                          : item.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.titleSmall,

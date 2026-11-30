@@ -156,6 +156,7 @@ class AccountNode {
     required this.id,
     this.account = '',
     this.accountType = '',
+    this.description = '',
     this.enable = true,
     this.children = const [],
   });
@@ -163,6 +164,7 @@ class AccountNode {
   final int id;
   final String account;
   final String accountType;
+  final String description;
   final bool enable;
   final List<AccountNode> children;
 
@@ -173,6 +175,7 @@ class AccountNode {
       id: id is int ? id : int.tryParse('${id ?? ''}') ?? 0,
       account: '${json['account'] ?? ''}',
       accountType: '${json['account_type'] ?? ''}',
+      description: '${json['description'] ?? ''}',
       enable: json['enable'] != false,
       children: rawChildren is List
           ? rawChildren

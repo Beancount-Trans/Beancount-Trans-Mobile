@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../core/api_exception.dart';
 import '../../core/format.dart';
 import '../../models/reconciliation.dart';
+import '../../services/account_directory.dart';
 import '../../services/reconciliation_service.dart';
 import '../../widgets/status_chip.dart';
 
@@ -22,7 +23,6 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
 
   ReconciliationStart? _start;
   List<_ItemEntry> _items = const [];
-  List<AccountNode> _accounts = const [];
   String _currency = '';
   String? _error;
   bool _loading = true;
@@ -53,7 +53,9 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
       _error = null;
     });
     try {
-      final data = await ReconciliationService.instance.start(widget.taskId);
+      final startFuture = ReconciliationService.instance.start(widget.taskId);
+      await AccountDirectory.instance.ensureLoaded();
+      final data = await startFuture;
       if (!mounted) return;
       setState(() {
         _start = data;
@@ -135,7 +137,9 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
 
     for (final item in items) {
       if (item.account == start.accountName) {
-        errors.add('差额分配账户不能与对账账户相同（${start.accountName}）');
+        errors.add(
+          '差额分配账户不能与对账账户相同（${AccountDirectory.instance.label(start.accountName)}）',
+        );
         break;
       }
     }
@@ -190,20 +194,16 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
   }
 
   Future<void> _pickAccount(int index) async {
-    if (_accounts.isEmpty) {
-      try {
-        final tree = await ReconciliationService.instance.accountTree();
-        if (!mounted) return;
-        setState(() => _accounts = AccountNode.flatTree(tree));
-      } on ApiException catch (error) {
-        if (!mounted) return;
-        _notify(error.message);
-        return;
-      }
-    }
+    await AccountDirectory.instance.ensureLoaded();
     if (!mounted) return;
 
-    final options = _accounts.where((e) => e.enable && e.account.isNotEmpty).toList();
+    final options = AccountDirectory.instance.nodes
+        .where((e) => e.enable && e.account.isNotEmpty)
+        .toList();
+    if (options.isEmpty) {
+      _notify('账户加载失败，请稍后重试');
+      return;
+    }
     final selected = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
@@ -227,7 +227,7 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
                 itemBuilder: (context, i) {
                   final node = options[i];
                   return ListTile(
-                    title: Text(node.account),
+                    title: Text(AccountDirectory.instance.label(node.account)),
                     subtitle: node.accountType.isEmpty
                         ? null
                         : Text(node.accountType),
@@ -417,7 +417,9 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          start == null || start.accountName.isEmpty ? '对账' : start.accountName,
+          start == null || start.accountName.isEmpty
+              ? '对账'
+              : AccountDirectory.instance.label(start.accountName),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -493,7 +495,10 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SectionTitle('账户信息'),
-            InfoRow(label: '账户', value: start.accountName),
+            InfoRow(
+              label: '账户',
+              value: AccountDirectory.instance.label(start.accountName),
+            ),
             InfoRow(label: '对账截止日', value: FormatUtil.date(start.asOfDate)),
             InfoRow(
               label: '上次对账',
@@ -681,7 +686,11 @@ class _ReconciliationFormPageState extends State<ReconciliationFormPage> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              item.account.isEmpty ? '选择账户' : item.account,
+                              item.account.isEmpty
+                                  ? '选择账户'
+                                  : AccountDirectory.instance.label(
+                                      item.account,
+                                    ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: item.account.isEmpty

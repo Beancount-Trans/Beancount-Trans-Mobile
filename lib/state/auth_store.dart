@@ -4,6 +4,7 @@ import '../core/api_client.dart';
 import '../core/jwt.dart';
 import '../core/token_store.dart';
 import '../models/user.dart';
+import '../services/account_directory.dart';
 import '../services/auth_service.dart';
 import '../services/badge_service.dart';
 
@@ -58,6 +59,7 @@ class AuthStore extends ChangeNotifier {
       final result = await ApiClient.instance.refreshAccessToken();
       if (result == RefreshResult.invalid) {
         await store.clear();
+        AccountDirectory.instance.clear();
         _user = null;
         _bindings = null;
         _sessionExpired = true;
@@ -175,6 +177,7 @@ class AuthStore extends ChangeNotifier {
   Future<void> logout() async {
     await BadgeService.instance.clear();
     await TokenStore.instance.clear();
+    AccountDirectory.instance.clear();
     _user = null;
     _bindings = null;
     _sessionExpired = false;
@@ -197,6 +200,7 @@ class AuthStore extends ChangeNotifier {
   void _handleSessionExpired() {
     if (_status == AuthStatus.loggedOut) return;
     TokenStore.instance.clear();
+    AccountDirectory.instance.clear();
     // 登录态失效同样要清掉系统角标（无需等待结果）
     BadgeService.instance.clear();
     _user = null;

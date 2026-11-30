@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/format.dart';
 import '../../models/parse_review.dart';
+import '../../services/account_directory.dart';
 import '../../widgets/status_chip.dart';
 
 /// 审核条目详情（**纯只读展示**）。
@@ -134,7 +135,9 @@ class ReviewDetailPage extends StatelessWidget {
       children: [
         InfoRow(
           label: '当前命中',
-          value: _orDash(entry.selectedExpenseKey),
+          value: _orDash(
+            AccountDirectory.instance.label(entry.selectedExpenseKey),
+          ),
         ),
         if (candidates.isNotEmpty) ...[
           const SizedBox(height: 8),
@@ -161,7 +164,7 @@ class ReviewDetailPage extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: SelectableText(
-                      candidate.key,
+                      AccountDirectory.instance.label(candidate.key),
                       style: theme.textTheme.bodyMedium,
                     ),
                   ),

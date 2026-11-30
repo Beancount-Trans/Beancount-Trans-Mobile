@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/api_exception.dart';
 import '../../core/format.dart';
 import '../../models/parse_review.dart';
+import '../../services/account_directory.dart';
 import '../../services/entry_review_service.dart';
 import '../../widgets/status_chip.dart';
 import 'review_detail_page.dart';
@@ -32,7 +33,9 @@ class _ReviewListPageState extends State<ReviewListPage> {
       _error = null;
     });
     try {
-      final result = await EntryReviewService.instance.results();
+      final resultsFuture = EntryReviewService.instance.results();
+      await AccountDirectory.instance.ensureLoaded();
+      final result = await resultsFuture;
       if (!mounted) return;
       setState(() => _data = result);
     } on ApiException catch (error) {
@@ -294,7 +297,9 @@ class _EntryCard extends StatelessWidget {
                     ),
                   if (entry.selectedExpenseKey.trim().isNotEmpty)
                     StatusChip(
-                      label: entry.selectedExpenseKey,
+                      label: AccountDirectory.instance.label(
+                        entry.selectedExpenseKey,
+                      ),
                       icon: Icons.local_offer_outlined,
                     ),
                 ],

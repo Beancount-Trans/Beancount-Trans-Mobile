@@ -92,15 +92,4 @@ class ReconciliationService {
       data is Map ? data.cast<String, Object?>() : const {},
     );
   }
-
-  /// 账户树（差额分配账户候选）。
-  Future<List<AccountNode>> accountTree() async {
-    final response = await _client.get<Object?>('/account/tree/');
-    final data = response.data;
-    if (data is! List) return const [];
-    return data
-        .whereType<Map>()
-        .map((e) => AccountNode.fromJson(e.cast<String, Object?>()))
-        .toList();
-  }
 }
