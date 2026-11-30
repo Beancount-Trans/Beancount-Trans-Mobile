@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.3.0](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/compare/1.2.2...1.3.0) (2026-11-30)
+
+### Features
+
+* **branding:** 按财见规范重绘图标与启动图 ([aca3957](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/aca395767c0bf43c1073540cc42ac07c27dabb40))
+* **branding:** 统一开屏、登录与 Copilot 图标为品牌 Logo ([1a0e1f2](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/1a0e1f28fc59a6b06b09fd9113fb8b7de04efcc5))
+* **review:** 账户统一展示为账户描述 ([a1e31bd](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/a1e31bdfb0866da4fbb5ebe7efbc72923dbb7e8b))
+* **theme:** 引入产品语义色并统一 Material 主题 ([7ea7fdd](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/7ea7fdd618fc9a290947b13fcc2f01924a4e0a5f))
+
+### Bug Fixes
+
+* **update:** 调试构建跳过启动自动检查更新 ([2f7e69c](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/2f7e69c7a88e3583b448d5a57285b561e3d08edd))
+
+### Code Refactoring
+
+* **auth:** 移除用户模型与绑定信息中的邮箱字段 ([7c8bc5f](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/7c8bc5f7ef1cab9ec8bff73b449fe8645a8967ef))
+* **ui:** 统一条目审核与账单字段术语 ([43594d6](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/43594d65dd223f7b076b76f7091c0a5b7d42af4b))
+
+### Styles
+
+* **share-card:** 对齐 Web 分享图版式并去掉角色标签 ([f814993](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/f814993f34352c0541389d22234208bfbfaaf557))
+
+### Miscellaneous Chores
+
+* **license:** 补全 Apache-2.0 版权信息并新增商标保留 NOTICE ([39bd64a](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/39bd64a9aa107c9c365a303244a520c918d9969f))
+* 迁移仓库地址至 Beancount-Trans 组织 ([743ba70](https://github.com/Beancount-Trans/Beancount-Trans-Mobile/commit/743ba70c0e0b4050728e86b618ae81a299b2351e))
+
 ## [1.2.2](https://github.com/dhr2333/Beancount-Trans-Mobile/compare/1.2.1...1.2.2) (2026-10-19)
 
 ### Bug Fixes
